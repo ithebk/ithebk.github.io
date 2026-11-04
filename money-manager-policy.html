@@ -4,7 +4,7 @@
 <p>If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the Service. I will not use or share your information with anyone except as described in this Privacy Policy.</p>
 <p>The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at Money Manager unless otherwise defined in this Privacy Policy.</p>
 <p><strong>Information Collection and Use</strong></p>
-<p>For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and is not collected by me in any way.</p>
+<p>For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and is not collected by me in any way, except for the backup you choose to make (see Sign-In and Cloud Backup below) and the AI Quick Add requests you choose to send (see AI Quick Add below).</p>
 <p>The app does use third party services that may collect information used to identify you.</p>
 <p>Link to privacy policy of third party service providers used by the app</p>
 <ul>
@@ -12,7 +12,35 @@
 <li><a href="https://support.google.com/admob/answer/6128543?hl=en">AdMob</a></li>
 <li><a href="https://firebase.google.com/policies/analytics">Google Analytics for Firebase</a></li>
 <li><a href="https://firebase.google.com/support/privacy/">Firebase Crashlytics</a></li>
+<li><a href="https://developers.google.com/identity/sign-in/android">Google Sign-In</a></li>
+<li><a href="https://firebase.google.com/support/privacy/">Firebase Authentication</a></li>
+<li><a href="https://firebase.google.com/support/privacy/">Cloud Firestore</a></li>
+<li><a href="https://firebase.google.com/docs/ai-logic">Firebase AI Logic (Google Gemini API)</a></li>
+<li><a href="https://firebase.google.com/docs/app-check">Firebase App Check</a></li>
 </ul>
+<p>Google Analytics for Firebase records that AI Quick Add was used, for example that a request was made or how many drafts were saved. It never records the text, the recording, amounts, titles, notes, or category and account names.</p>
+<p><strong>Sign-In and Cloud Backup</strong></p>
+<p>Signing in and backing up are optional. If you sign in with Google, Firebase Authentication receives your Google account's basic profile (your name, email address and profile picture) to create your account in the app's Firebase project.</p>
+<p>When you back up, either when you tap Back up or automatically at the frequency you choose, a compressed copy of your transactions, categories, accounts and budgets is stored in Cloud Firestore in the app's Firebase project, linked to your account, together with your name and the time of the backup. It is used only to restore your data, on this or another device, when you choose Restore. Google stores it on my behalf and encrypts it at rest.</p>
+<p>Signing out stops further backups. Your last backup stays stored until you ask me to delete it. To delete your backup and account, contact me at the email address below.</p>
+<p><strong>AI Quick Add</strong></p>
+<p>Money Manager offers an optional AI Quick Add feature that turns a description you type or say, such as "coffee 60 and taxi 120 yesterday", into draft transactions for you to review. Nothing is sent unless you use it, and nothing is saved until you check the drafts and tap Save.</p>
+<p>When you send a request, the app sends the following to Google's Gemini API through Firebase AI Logic:</p>
+<ul>
+<li>the text you typed;</li>
+<li>if you used your voice, the audio recording you made (up to 30 seconds), sent only when you tap Send;</li>
+<li>the names of your categories and accounts, so the AI can choose the right ones;</li>
+<li>your device's current date and time, your currency and your default transaction type, so dates and amounts are read correctly.</li>
+</ul>
+<p>The app does not send your balances, your other transactions, your sign-in or profile details, or internal database identifiers. Google returns the drafts, which the app shows you for review.</p>
+<p>AI Quick Add currently uses Google's free Gemini API service. Under Google's terms for that service, Google may use what you send (your text, recordings, and category and account names) and the drafts it returns to provide, improve and develop Google products and machine-learning technologies, and human reviewers at Google may read and annotate them. Please don't include sensitive details, such as card or bank account numbers, in your requests. This processing is governed by the <a href="https://ai.google.dev/gemini-api/terms">Gemini API Additional Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p>To protect the service from misuse, each request is verified with Firebase App Check, which uses Google Play Integrity to confirm it comes from the genuine app. If you are signed in, the request may also carry your Firebase sign-in token.</p>
+<p><strong>Microphone</strong></p>
+<p>The app asks for microphone access only when you choose to speak a request. Your recording is kept temporarily in the app's private storage on your device. It is deleted as soon as it is sent, or if you cancel, record again or close the screen. Recording stops if you leave the app. You can withdraw microphone access at any time in your device settings and still type your requests.</p>
+<p><strong>Usage Limits and Rewarded Ads</strong></p>
+<p>The app counts how many AI requests you make on your device to apply its free and fair-use limits. These counts stay on your device. Free users may choose to watch a rewarded ad, served by Google AdMob, to get an extra AI entry. These ads are shown only when you ask for one.</p>
+<p><strong>Your Choices</strong></p>
+<p>AI Quick Add is optional. You can hide it in Settings → General → AI Quick Add and keep adding transactions manually.</p>
 <p><strong>Log Data</strong></p>
 <p>I want to inform you that whenever you use my Service, in a case of an error in the app I collect data and information (through third party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol (“IP”) address, device name, operating system version, the configuration of the app when utilizing my Service, the time and date of your use of the Service, and other statistics.</p>
 <p><strong>Cookies</strong></p>
@@ -35,7 +63,7 @@
 <p>These Services do not address anyone under the age of 13. I do not knowingly collect personally identifiable information from children under 13 years of age. In the case I discover that a child under 13 has provided me with personal information, I immediately delete this from our servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact me so that I will be able to do necessary actions.</p>
 <p><strong>Changes to This Privacy Policy</strong></p>
 <p>I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page.</p>
-<p>This policy is effective as of 2021-10-01</p>
+<p>This policy is effective as of 2021-10-01 and was last updated on 2026-11-04.</p>
 <p><strong>Contact Us</strong></p>
 <p>If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at helloassistive@gmail.com.</p>
 <p>This privacy policy page was created at <a href="https://privacypolicytemplate.net">privacypolicytemplate.net</a> and modified/generated by <a href="https://app-privacy-policy-generator.nisrulz.com/">App Privacy Policy Generator</a></p>
