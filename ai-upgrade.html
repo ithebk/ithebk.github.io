@@ -2,20 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>Add with AI upgrade | Money Manager</title>
   <style>
-    body { font: 1rem/1.6 system-ui, sans-serif; margin: 0; }
-    main { max-width: 38rem; margin: 3rem auto; padding: 0 1.25rem; }
+    :root {
+      color-scheme: light dark;
+      --background: #f3f6fc;
+      --surface: #ffffff;
+      --heading: #17243a;
+      --text: #41516a;
+      --accent: #2349ab;
+      --border: #d9e2f0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #101521;
+        --surface: #192234;
+        --heading: #f1f5ff;
+        --text: #c4d1e8;
+        --accent: #a9c1ff;
+        --border: #35445e;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.65 system-ui, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    main {
+      max-width: 42rem;
+      margin-inline: auto;
+      padding: clamp(1rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem) 2rem;
+      padding-top: max(clamp(1rem, 5vw, 3.5rem), env(safe-area-inset-top));
+      padding-left: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-left));
+      padding-right: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-right));
+    }
+
+    .notice {
+      padding: clamp(1.25rem, 5vw, 2.5rem);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 1rem;
+      background: var(--surface);
+      overflow-wrap: anywhere;
+    }
+
+    .notice-label {
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 650;
+    }
+
+    h1 {
+      margin: 0.5rem 0 0.875rem;
+      color: var(--heading);
+      font-size: clamp(1.625rem, 1.35rem + 1.5vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    p { margin: 0; }
+    p + p { margin-top: 0.75rem; }
+    strong { color: var(--heading); }
   </style>
 </head>
 <body>
   <main>
-    <p>Money Manager · Service update</p>
-    <h1>Add with AI is temporarily paused</h1>
-    <p>We’re upgrading Add with AI. You can still add transactions manually during the upgrade.</p>
-    <p>We’ll bring Add with AI back once the upgrade is complete. Thanks for your patience.</p>
+    <div class="notice">
+      <p class="notice-label">Money Manager · Service update</p>
+      <h1>Add with AI is temporarily paused</h1>
+      <p>We’re upgrading Add with AI. <strong>You can still add transactions manually</strong> during the upgrade.</p>
+      <p>We’ll bring Add with AI back once the upgrade is complete. Thanks for your patience.</p>
+    </div>
   </main>
 </body>
 </html>
