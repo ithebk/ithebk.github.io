@@ -4,64 +4,252 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delete your Money Manager: Track Expenses account</title>
+<meta name="description" content="How to delete your Money Manager: Track Expenses account, in the app or by email, and what is deleted and kept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: #1f2328; max-width: 680px; margin: 0 auto; padding: 24px 20px 48px; }
-  h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
-  h2 { font-size: 1.15rem; margin-top: 2rem; }
-  .sub { color: #59636e; margin-top: 0; }
-  ol, ul { padding-left: 1.4rem; }
-  li { margin: 0.35rem 0; }
-  .box { background: #f3f6fa; border-radius: 12px; padding: 14px 18px; }
-  a { color: #0b57d0; }
-  @media (prefers-color-scheme: dark) {
-    body { background: #121417; color: #e3e6ea; }
-    .sub { color: #9aa4ae; }
-    .box { background: #1d2127; }
-    a { color: #8ab4f8; }
+  :root {
+    --indigo: #4F63C9;
+    --indigo-deep: #3346A8;
+    --on-indigo: #FFFFFF;
+    --on-indigo-soft: #DCE2FF;
+    --butter: #FFF3B8;
+    --mint: #B5E3DD;
+    --page: #F4F5FA;
+    --surface: #FFFFFF;
+    --ink: #161B33;
+    --ink-soft: #545B72;
+    --line: #E1E4EF;
+    --link: #3346A8;
+    --kept-mark: #2C7A70;
+    --focus: #FFB800;
+    --shadow: 0 1px 2px rgba(22, 27, 51, .06), 0 8px 24px -12px rgba(22, 27, 51, .18);
   }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --indigo: #2E3A7A;
+      --indigo-deep: #222C63;
+      --on-indigo-soft: #C4CCF5;
+      --butter: #5C5323;
+      --mint: #23524C;
+      --page: #0F1224;
+      --surface: #181C33;
+      --ink: #ECEEF8;
+      --ink-soft: #A7ADC4;
+      --line: #2A3050;
+      --link: #A9B6FF;
+      --kept-mark: #7FD6CB;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --indigo: #2E3A7A;
+    --indigo-deep: #222C63;
+    --on-indigo-soft: #C4CCF5;
+    --butter: #5C5323;
+    --mint: #23524C;
+    --page: #0F1224;
+    --surface: #181C33;
+    --ink: #ECEEF8;
+    --ink-soft: #A7ADC4;
+    --line: #2A3050;
+    --link: #A9B6FF;
+    --kept-mark: #7FD6CB;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, .button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  /* Hero: the app's indigo */
+  .hero {
+    background: linear-gradient(160deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+    color: var(--on-indigo);
+    padding: 40px 0 92px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--on-indigo-soft); font-size: .95rem; line-height: 1.35; }
+  .brand svg { width: 40px; height: 40px; flex: none; }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    margin: 28px 0 14px;
+    max-width: 16ch;
+  }
+  .hero .lead { font-size: 1.125rem; color: var(--on-indigo-soft); margin: 0; max-width: 46ch; }
+
+  /* The main sheet sits in front of two card edges, like the cards in the wallet icon */
+  .stack { position: relative; margin-top: -56px; }
+  .edges { position: relative; height: 14px; }
+  .edges::before, .edges::after {
+    content: "";
+    position: absolute;
+    height: 40px;
+    border-radius: 22px 22px 0 0;
+  }
+  .edges::before { top: 0; left: 18px; right: 18px; background: var(--butter); }
+  .edges::after { top: 7px; left: 9px; right: 9px; background: var(--mint); }
+  .sheet {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 28px 22px 8px;
+  }
+  @media (min-width: 640px) {
+    .sheet { padding: 36px 40px 12px; }
+  }
+
+  h2 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; font-weight: 700; margin: 0 0 12px; }
+  section { padding: 4px 0 28px; }
+  section + section { border-top: 1px solid var(--line); padding-top: 28px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--ink-soft); }
+
+  /* Two ways to delete */
+  .ways { display: grid; gap: 28px; }
+  @media (min-width: 640px) {
+    .ways { grid-template-columns: 1fr 1fr; gap: 36px; }
+  }
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 12px; }
+  .steps li { counter-increment: step; position: relative; padding-left: 44px; margin: 0 0 14px; min-height: 30px; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: -1px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--indigo); color: var(--on-indigo);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: .9rem;
+  }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--indigo); color: var(--on-indigo);
+    font-weight: 600; text-decoration: none;
+    padding: 13px 20px; border-radius: 999px;
+    margin: 4px 0 14px;
+  }
+  .button:hover { background: var(--indigo-deep); }
+  .button svg { width: 20px; height: 20px; }
+  .subject { background: var(--butter); color: var(--ink); padding: 1px 8px; border-radius: 6px; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  /* Deleted and kept */
+  .ledger { display: grid; gap: 24px; }
+  @media (min-width: 640px) {
+    .ledger { grid-template-columns: 1fr 1fr; gap: 36px; }
+  }
+  .marks { list-style: none; padding: 0; margin: 0; }
+  .marks li { position: relative; padding-left: 32px; margin: 0 0 14px; }
+  .marks li svg { position: absolute; left: 0; top: 3px; width: 20px; height: 20px; }
+  .deleted svg { color: var(--link); }
+  .kept svg { color: var(--kept-mark); }
+  .marks strong { display: block; }
+
+  .note {
+    background: var(--page);
+    border-left: 5px solid var(--butter);
+    border-radius: 14px;
+    padding: 16px 18px 6px;
+  }
+
+  footer { padding: 28px 0 48px; color: var(--ink-soft); font-size: .95rem; }
+  footer h2 { color: var(--ink); }
 </style>
 </head>
 <body>
 
-<h1>Delete your Money Manager: Track Expenses account</h1>
-<p class="sub">Money Manager: Track Expenses, the Android app on Google Play by Bharath Kumar (Assistive Tech)</p>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#5870CB"/>
+        <rect x="9" y="12" width="30" height="24" rx="5" fill="#FFF6C4"/>
+        <rect x="9" y="13.5" width="30" height="22.5" rx="5" fill="#B3E0DC"/>
+        <rect x="9" y="15" width="30" height="21" rx="5" fill="#FFFFFF"/>
+        <rect x="29" y="22" width="11.5" height="8" rx="4" fill="#495593"/>
+        <circle cx="33" cy="26" r="1.6" fill="#FFFFFF"/>
+      </svg>
+      <span>Money Manager: Track Expenses, the Android app on Google Play by Bharath Kumar (Assistive Tech)</span>
+    </div>
+    <h1>Delete your Money Manager: Track Expenses account</h1>
+    <p class="lead">You can delete your Money Manager account and the data linked to it at any time, in the app or by email.</p>
+  </div>
+</header>
 
-<p>You can delete your Money Manager account and the data linked to it at any time, in the app or by email.</p>
+<main class="wrap stack">
+  <div class="edges" aria-hidden="true"></div>
+  <div class="sheet">
 
-<h2>In the app</h2>
-<ol>
-  <li>Open Money Manager and go to <strong>More</strong>.</li>
-  <li>Tap your account at the top.</li>
-  <li>Scroll down and tap <strong>Delete account</strong>, then confirm.</li>
-</ol>
-<p>Your account is deleted straight away.</p>
+    <section class="ways" aria-label="Ways to delete your account">
+      <div>
+        <h2>In the app</h2>
+        <ol class="steps">
+          <li>Open Money Manager and go to <strong>More</strong>.</li>
+          <li>Tap your account at the top.</li>
+          <li>Scroll down and tap <strong>Delete account</strong>, then confirm.</li>
+        </ol>
+        <p class="muted">Your account is deleted straight away.</p>
+      </div>
+      <div>
+        <h2>Without the app</h2>
+        <p>Email <a href="mailto:helloassistive@gmail.com?subject=Delete%20my%20Money%20Manager%20account">helloassistive@gmail.com</a> from the Google account you signed in with, with the subject <span class="subject">Delete my Money Manager account</span>.</p>
+        <a class="button" href="mailto:helloassistive@gmail.com?subject=Delete%20my%20Money%20Manager%20account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          Email a deletion request
+        </a>
+        <p class="muted">I'll delete your account and reply to confirm within 30 days. If you write from another address, I may ask you to confirm that the account is yours.</p>
+      </div>
+    </section>
 
-<h2>Without the app</h2>
-<div class="box">
-  <p>Email <a href="mailto:helloassistive@gmail.com?subject=Delete%20my%20Money%20Manager%20account">helloassistive@gmail.com</a> from the Google account you signed in with, with the subject <strong>Delete my Money Manager account</strong>.</p>
-  <p>I'll delete your account and reply to confirm within 30 days. If you write from another address, I may ask you to confirm that the account is yours.</p>
-</div>
+    <section class="ledger" aria-label="What happens to your data">
+      <div>
+        <h2>What is deleted</h2>
+        <ul class="marks deleted">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>Your sign-in: your Google account's name, email address and profile picture, as the app received them.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>Your cloud backups.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>Pro and any AI plan held by the account, your AI Credits, and your AI usage counts.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What is kept</h2>
+        <ul class="marks kept">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><strong>The data on your phone.</strong> Your transactions stay in the app on your phone. To remove them too, uninstall the app or clear its data.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><strong>Purchase records, without your account.</strong> The record of each Google Play purchase (stored under a one-way hash of the purchase, not your name or email) is kept to handle refunds and prevent misuse. Pro bought with Google Play on your phone can be linked to a new account later.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><strong>Free AI Credit counts per phone.</strong> A one-way hash of your phone's Android ID and how many free AI Credits that phone has used are kept, so the free AI Credits can't be claimed again.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><strong>Google's own records.</strong> Google Play keeps its record of your purchases, and anonymous app analytics and crash reports, which aren't linked to your name or email, are kept for a limited time, under Google's policies.</li>
+        </ul>
+      </div>
+    </section>
 
-<h2>What is deleted</h2>
-<ul>
-  <li>Your sign-in: your Google account's name, email address and profile picture, as the app received them.</li>
-  <li>Your cloud backups.</li>
-  <li>Pro and any AI plan held by the account, your AI Credits, and your AI usage counts.</li>
-</ul>
+    <section>
+      <div class="note">
+        <h2>AI plan subscriptions</h2>
+        <p>Deleting your account in the app cancels an AI plan bought on that phone, so you aren't charged again. If you delete it any other way, cancel the plan yourself in Google Play: open the Play Store, tap your profile picture, then <strong>Payments &amp; subscriptions → Subscriptions</strong>. Deleting your account doesn't refund a purchase.</p>
+      </div>
+    </section>
 
-<h2>What is kept</h2>
-<ul>
-  <li><strong>The data on your phone.</strong> Your transactions stay in the app on your phone. To remove them too, uninstall the app or clear its data.</li>
-  <li><strong>Purchase records, without your account.</strong> The record of each Google Play purchase (stored under a one-way hash of the purchase, not your name or email) is kept to handle refunds and prevent misuse. Pro bought with Google Play on your phone can be linked to a new account later.</li>
-  <li><strong>Free AI Credit counts per phone.</strong> A one-way hash of your phone's Android ID and how many free AI Credits that phone has used are kept, so the free AI Credits can't be claimed again.</li>
-  <li><strong>Google's own records.</strong> Google Play keeps its record of your purchases, and anonymous app analytics and crash reports, which aren't linked to your name or email, are kept for a limited time, under Google's policies.</li>
-</ul>
+  </div>
 
-<h2>AI plan subscriptions</h2>
-<p>Deleting your account in the app cancels an AI plan bought on that phone, so you aren't charged again. If you delete it any other way, cancel the plan yourself in Google Play: open the Play Store, tap your profile picture, then <strong>Payments &amp; subscriptions → Subscriptions</strong>. Deleting your account doesn't refund a purchase.</p>
-
-<h2>More information</h2>
-<p>See the <a href="https://ithebk.github.io/money-manager-policy.html">Money Manager privacy policy</a>, or contact <a href="mailto:helloassistive@gmail.com">helloassistive@gmail.com</a>.</p>
+  <footer>
+    <h2>More information</h2>
+    <p>See the <a href="https://ithebk.github.io/money-manager-policy.html">Money Manager privacy policy</a>, or contact <a href="mailto:helloassistive@gmail.com">helloassistive@gmail.com</a>.</p>
+  </footer>
+</main>
 
 </body>
 </html>
