@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Manager: Track Expenses support</title>
+<meta name="description" content="Help and contact for Money Manager: Track Expenses, on iPhone and Android.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #4F63C9;
+    --indigo-deep: #3346A8;
+    --on-indigo: #FFFFFF;
+    --on-indigo-soft: #DCE2FF;
+    --butter: #FFF3B8;
+    --mint: #B5E3DD;
+    --page: #F4F5FA;
+    --surface: #FFFFFF;
+    --ink: #161B33;
+    --ink-soft: #545B72;
+    --line: #E1E4EF;
+    --link: #3346A8;
+    --kept-mark: #2C7A70;
+    --focus: #FFB800;
+    --shadow: 0 1px 2px rgba(22, 27, 51, .06), 0 8px 24px -12px rgba(22, 27, 51, .18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --indigo: #2E3A7A;
+      --indigo-deep: #222C63;
+      --on-indigo-soft: #C4CCF5;
+      --butter: #5C5323;
+      --mint: #23524C;
+      --page: #0F1224;
+      --surface: #181C33;
+      --ink: #ECEEF8;
+      --ink-soft: #A7ADC4;
+      --line: #2A3050;
+      --link: #A9B6FF;
+      --kept-mark: #7FD6CB;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --indigo: #2E3A7A;
+    --indigo-deep: #222C63;
+    --on-indigo-soft: #C4CCF5;
+    --butter: #5C5323;
+    --mint: #23524C;
+    --page: #0F1224;
+    --surface: #181C33;
+    --ink: #ECEEF8;
+    --ink-soft: #A7ADC4;
+    --line: #2A3050;
+    --link: #A9B6FF;
+    --kept-mark: #7FD6CB;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, .button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  /* Hero: the app's indigo */
+  .hero {
+    background: linear-gradient(160deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+    color: var(--on-indigo);
+    padding: 40px 0 92px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--on-indigo-soft); font-size: .95rem; line-height: 1.35; }
+  .brand svg { width: 40px; height: 40px; flex: none; }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    margin: 28px 0 14px;
+    max-width: 16ch;
+  }
+  .hero .lead { font-size: 1.125rem; color: var(--on-indigo-soft); margin: 0; max-width: 46ch; }
+
+  /* The main sheet sits in front of two card edges, like the cards in the wallet icon */
+  .stack { position: relative; margin-top: -56px; }
+  .edges { position: relative; height: 14px; }
+  .edges::before, .edges::after {
+    content: "";
+    position: absolute;
+    height: 40px;
+    border-radius: 22px 22px 0 0;
+  }
+  .edges::before { top: 0; left: 18px; right: 18px; background: var(--butter); }
+  .edges::after { top: 7px; left: 9px; right: 9px; background: var(--mint); }
+  .sheet {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 28px 22px 8px;
+  }
+  @media (min-width: 640px) {
+    .sheet { padding: 36px 40px 12px; }
+  }
+
+  h2 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; font-weight: 700; margin: 0 0 12px; }
+  section { padding: 4px 0 28px; }
+  section + section { border-top: 1px solid var(--line); padding-top: 28px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--ink-soft); }
+
+  /* Two ways to delete */
+  .ways { display: grid; gap: 28px; }
+  @media (min-width: 640px) {
+    .ways { grid-template-columns: 1fr 1fr; gap: 36px; }
+  }
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 12px; }
+  .steps li { counter-increment: step; position: relative; padding-left: 44px; margin: 0 0 14px; min-height: 30px; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: -1px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--indigo); color: var(--on-indigo);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: .9rem;
+  }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--indigo); color: var(--on-indigo);
+    font-weight: 600; text-decoration: none;
+    padding: 13px 20px; border-radius: 999px;
+    margin: 4px 0 14px;
+  }
+  .button:hover { background: var(--indigo-deep); }
+  .button svg { width: 20px; height: 20px; }
+  .subject { background: var(--butter); color: var(--ink); padding: 1px 8px; border-radius: 6px; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  /* Deleted and kept */
+  .ledger { display: grid; gap: 24px; }
+  @media (min-width: 640px) {
+    .ledger { grid-template-columns: 1fr 1fr; gap: 36px; }
+  }
+  .marks { list-style: none; padding: 0; margin: 0; }
+  .marks li { position: relative; padding-left: 32px; margin: 0 0 14px; }
+  .marks li svg { position: absolute; left: 0; top: 3px; width: 20px; height: 20px; }
+  .deleted svg { color: var(--link); }
+  .kept svg { color: var(--kept-mark); }
+  .marks strong { display: block; }
+
+  .note {
+    background: var(--page);
+    border-left: 5px solid var(--butter);
+    border-radius: 14px;
+    padding: 16px 18px 6px;
+  }
+
+  footer { padding: 28px 0 48px; color: var(--ink-soft); font-size: .95rem; }
+  footer h2 { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#5870CB"/>
+        <rect x="9" y="12" width="30" height="24" rx="5" fill="#FFF6C4"/>
+        <rect x="9" y="13.5" width="30" height="22.5" rx="5" fill="#B3E0DC"/>
+        <rect x="9" y="15" width="30" height="21" rx="5" fill="#FFFFFF"/>
+        <rect x="29" y="22" width="11.5" height="8" rx="4" fill="#495593"/>
+        <circle cx="33" cy="26" r="1.6" fill="#FFFFFF"/>
+      </svg>
+      <span>Money Manager: Track Expenses, for iPhone and Android, by Bharath Kumar (Assistive Tech)</span>
+    </div>
+    <h1>Money Manager support</h1>
+    <p class="lead">Questions, problems or ideas? Email me and I'll reply, usually within a few days.</p>
+  </div>
+</header>
+
+<main class="wrap stack">
+  <div class="edges" aria-hidden="true"></div>
+  <div class="sheet">
+
+    <section class="ways" aria-label="Contact">
+      <div>
+        <h2>Contact</h2>
+        <p>Email <a href="mailto:helloassistive@gmail.com?subject=Money%20Manager%20support">helloassistive@gmail.com</a>. If it's about your account or a purchase, include the <strong>Support ID</strong> from the app's Account page (More, then your account at the top), and say whether you use an iPhone or Android phone.</p>
+        <a class="button" href="mailto:helloassistive@gmail.com?subject=Money%20Manager%20support">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          Email support
+        </a>
+      </div>
+      <div>
+        <h2>Quick answers</h2>
+        <p>The app has its own help: tap <strong>?</strong> at the top of a screen, or open <strong>More</strong>, then <strong>Help</strong>.</p>
+      </div>
+    </section>
+
+    <section class="ways" aria-label="Common questions">
+      <div>
+        <h2>Back up and restore</h2>
+        <p>Sign in with Apple or Google on the Account page (More, then your account at the top), then tap <strong>Backup now</strong>. On a new phone, sign in with the same account and tap <strong>Restore</strong>. Your backup works on iPhone and Android.</p>
+      </div>
+      <div>
+        <h2>Restore Pro</h2>
+        <p>Open the Pro page in the app and tap <strong>Already bought? Restore purchase</strong>. Pro linked to your account comes back when you sign in with the same account. AI Credits and the AI plan stay with your account on any phone.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="note">
+        <h2>Cancel or change an AI plan</h2>
+        <p>Manage the plan in the store you bought it from. <strong>iPhone:</strong> open Settings, tap your name, then <strong>Subscriptions</strong>. <strong>Android:</strong> open the Play Store, tap your profile picture, then <strong>Payments &amp; subscriptions → Subscriptions</strong>. Refunds are handled by Apple or Google Play.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <h2>More information</h2>
+    <p>See the <a href="https://ithebk.github.io/money-manager-policy.html">privacy policy</a> and how to <a href="https://ithebk.github.io/money-manager-delete-account.html">delete your account</a>.</p>
+  </footer>
+</main>
+
+</body>
+</html>
